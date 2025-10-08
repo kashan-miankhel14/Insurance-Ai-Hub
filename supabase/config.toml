@@ -1,0 +1,10 @@
+# Supabase project configuration
+# This file is used by Supabase CLI for local development
+# For production, use environment variables in your .env file
+
+# Project ID - replace with your actual project ID
+# You can find this in your Supabase dashboard under Settings > General
+project_id = "xahtleqrbkuzcfqrsukq"
+
+# Note: When using Supabase CLI commands, you can also specify the project ID directly:
+# npx supabase link --project-ref YOUR_PROJECT_ID

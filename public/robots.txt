@@ -1,0 +1,24 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://insurance-ai-hub.com/sitemap.xml
+
+# Additional crawl rules
+Crawl-delay: 1
+
+# Block admin areas for security
+Disallow: /admin
+Disallow: /company
