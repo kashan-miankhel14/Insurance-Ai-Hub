@@ -233,7 +233,7 @@ const AdminDashboard = () => {
   }
 
   const handleUpdateBlogStatus = async (blogId: string, status: string) => {
-    const updateData: any = { status }
+    const updateData: { status: string; published_at?: string } = { status }
     if (status === 'published') {
       updateData.published_at = new Date().toISOString()
     }

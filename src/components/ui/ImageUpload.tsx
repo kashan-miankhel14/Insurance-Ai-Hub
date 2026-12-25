@@ -44,10 +44,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({ onUploadSuccess, initi
         title: 'Success',
         description: 'Image uploaded successfully.',
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Upload Error',
-        description: error.message,
+        description: error instanceof Error ? error.message : 'Unable to upload the image.',
         variant: 'destructive',
       });
     } finally {

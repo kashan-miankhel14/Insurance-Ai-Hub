@@ -6,6 +6,19 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+type ChatMessage = {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+};
+
+type Company = {
+  company_name: string;
+  company_description: string | null;
+  company_insurance_types: Array<{
+    insurance_types: { name: string } | null;
+  }>;
+};
+
 // A consistent system prompt used for all AI providers
 const getSystemPrompt = (context: string) => `You are an expert insurance advisor for the Insurance AI Hub platform. 
 
@@ -27,7 +40,7 @@ const callAIProvider = async (
   url: string, 
   apiKey: string, 
   model: string, 
-  messages: any[], 
+  messages: ChatMessage[],
   providerName: string,
   context: string
 ) => {
@@ -77,7 +90,7 @@ serve(async (req) => {
     )
 
     // Parse the request
-    const { messages } = await req.json();
+    const { messages } = await req.json() as { messages: ChatMessage[] };
 
     // 1. --- Retrieval Step ---
     // Get the last user message to use as the query
@@ -114,14 +127,15 @@ serve(async (req) => {
       if (companies && companies.length > 0) {
         console.log(`Found ${companies.length} relevant companies.`);
         // Format the retrieved company data into a string for the AI prompt
+        const relevantCompanies = companies as Company[];
         companyContext = `
 Here is a list of relevant, approved insurance companies from our platform that may be related to the user's query. Please use this information to inform your response and recommend a specific company if it is highly relevant.
 
 Relevant Companies:
-${companies.map(c => `
+${relevantCompanies.map(c => `
 - Company Name: ${c.company_name}
   Description: ${c.company_description}
-  Services Offered: ${c.company_insurance_types.map((cit: any) => cit.insurance_types.name).join(', ')}
+  Services Offered: ${c.company_insurance_types.map(cit => cit.insurance_types?.name).filter(Boolean).join(', ')}
 `).join('')}
 `;
       } else {

@@ -250,6 +250,8 @@ This entire platform was created using **Lovable** - an AI-powered development t
 
 ## 🌍 **Deployment**
 
+For the supported Azure deployment path, see [AZURE_DEPLOYMENT.md](AZURE_DEPLOYMENT.md). The application ships as a Docker image for AKS, with runtime Supabase configuration, health checks, Kubernetes probes, and a GitHub Actions workflow.
+
 ### **Hosting Options**
 - **Vercel** (recommended) - seamless Next.js/React deployment
 - **Netlify** - great for static sites with serverless functions

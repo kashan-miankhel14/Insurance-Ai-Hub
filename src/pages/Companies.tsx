@@ -387,12 +387,12 @@ const GetQuoteModal = ({ company }: { company: Company }) => {
         description: `Your request has been sent to ${company.company_name}.`,
       })
       setIsModalOpen(false) // This will now correctly close its own dialog
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Lead submission error:", error)
       toast({
         variant: "destructive",
         title: "Error submitting quote",
-        description: error.message || "An unexpected error occurred. Please try again.",
+        description: error instanceof Error ? error.message : "An unexpected error occurred. Please try again.",
       })
     } finally {
       setIsSubmitting(false)

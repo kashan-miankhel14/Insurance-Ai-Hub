@@ -1,8 +1,6 @@
 # Insurance AI Hub - Docker Compose Configuration
 # Production-ready setup with environment variables
 
-version: '3.8'
-
 services:
   insurance-ai-hub:
     build: 
@@ -12,18 +10,13 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # Supabase Configuration
       - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
       - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
-      
-      # App Configuration
       - VITE_APP_NAME=${VITE_APP_NAME:-Insurance AI Hub}
       - VITE_APP_DESCRIPTION=${VITE_APP_DESCRIPTION:-AI-powered insurance platform}
       - VITE_APP_URL=${VITE_APP_URL:-http://localhost:8080}
       - VITE_CONTACT_EMAIL=${VITE_CONTACT_EMAIL:-support@example.com}
       
-      # Development Mode (set to false for production)
-      - VITE_DEV_MODE=${VITE_DEV_MODE:-false}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
@@ -34,29 +27,6 @@ services:
     networks:
       - insurance-network
 
-  # Optional: Add a reverse proxy for production
-  nginx-proxy:
-    image: nginx:alpine
-    container_name: insurance-nginx-proxy
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx-proxy.conf:/etc/nginx/nginx.conf:ro
-      - ./ssl:/etc/nginx/ssl:ro
-    depends_on:
-      - insurance-ai-hub
-    restart: unless-stopped
-    networks:
-      - insurance-network
-    profiles:
-      - production
-
 networks:
   insurance-network:
     driver: bridge
-
-# Optional: Add volumes for persistent data
-volumes:
-  nginx-logs:
-    driver: local
